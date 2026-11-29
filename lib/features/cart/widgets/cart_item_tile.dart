@@ -25,19 +25,18 @@ class CartItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(10.w),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      decoration: AppColors.card(),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: 76.w,
-              height: 76.w,
-              child: ProductImage(url: item.product.image, padding: 8),
+          Container(
+            width: 80.w,
+            height: 80.w,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.border),
             ),
+            clipBehavior: Clip.antiAlias,
+            child: ProductImage(url: item.product.image, padding: 8),
           ),
           SizedBox(width: 12.w),
           Expanded(

@@ -18,7 +18,7 @@ class ProductsShimmer extends StatelessWidget {
         );
 
     return Shimmer.fromColors(
-      baseColor: AppColors.border,
+      baseColor: AppColors.surfaceMuted,
       highlightColor: Colors.white,
       child: Padding(
         padding: EdgeInsets.all(16.w),
@@ -47,7 +47,7 @@ class ProductsShimmer extends StatelessWidget {
                 crossAxisCount: 2,
                 mainAxisSpacing: 14.h,
                 crossAxisSpacing: 14.w,
-                childAspectRatio: 0.62,
+                childAspectRatio: 0.58,
                 children: List.generate(4, (_) => box(radius: 18)),
               ),
             ),

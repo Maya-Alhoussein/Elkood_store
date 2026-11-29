@@ -30,10 +30,12 @@ class CategoryChips extends GetView<ProductsController> {
               selected: isSelected,
               showCheckmark: false,
               selectedColor: AppColors.primary,
-              backgroundColor: AppColors.surface,
+              backgroundColor: AppColors.surfaceMuted,
+              side: BorderSide.none,
               labelStyle: TextStyle(
-                color: isSelected ? Colors.white : AppColors.textPrimary,
+                color: isSelected ? Colors.white : AppColors.textSecondary,
                 fontWeight: FontWeight.w600,
+                fontSize: 13.sp,
               ),
               onSelected: (_) => controller.selectCategory(category),
             );

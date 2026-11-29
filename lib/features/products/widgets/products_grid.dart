@@ -37,7 +37,7 @@ class ProductsGrid extends GetView<ProductsController> {
             crossAxisCount: 2,
             mainAxisSpacing: 14.h,
             crossAxisSpacing: 14.w,
-            childAspectRatio: 0.62,
+            childAspectRatio: 0.58,
           ),
           itemBuilder: (_, index) => ProductCard(product: products[index])
               .animate(key: ValueKey(products[index].id))

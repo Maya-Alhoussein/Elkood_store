@@ -18,9 +18,9 @@ class ProductImage extends StatelessWidget {
         fit: BoxFit.contain,
         fadeInDuration: const Duration(milliseconds: 300),
         placeholder: (_, _) => Shimmer.fromColors(
-          baseColor: AppColors.border,
+          baseColor: AppColors.surfaceMuted,
           highlightColor: Colors.white,
-          child: Container(color: AppColors.border),
+          child: Container(color: AppColors.surfaceMuted),
         ),
         errorWidget: (_, _, _) => const Icon(
           Icons.image_not_supported_outlined,

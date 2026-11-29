@@ -13,53 +13,68 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(18),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => Get.toNamed(AppRoutes.productDetails, arguments: product),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Hero(
-                tag: 'product-${product.id}',
-                child: ProductImage(url: product.image),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(12.w, 8.h, 8.w, 10.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: product.title,
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 2,
-                    height: 1.3,
+    return DecoratedBox(
+      decoration: AppColors.card(),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () =>
+              Get.toNamed(AppRoutes.productDetails, arguments: product),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(8.w, 8.w, 8.w, 0),
+                  child: Hero(
+                    tag: 'product-${product.id}',
+                    child: ProductImage(url: product.image),
                   ),
-                  SizedBox(height: 4.h),
-                  RatingView(rating: product.rating, compact: true),
-                  SizedBox(height: 4.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomText(
-                          text: Formatters.price(product.price),
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.accent,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(12.w, 8.h, 10.w, 12.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      text: product.category.toUpperCase(),
+                      fontSize: 9.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.secondary,
+                      maxLines: 1,
+                    ),
+                    SizedBox(height: 3.h),
+                    CustomText(
+                      text: product.title,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 2,
+                      height: 1.3,
+                    ),
+                    SizedBox(height: 4.h),
+                    RatingView(rating: product.rating, compact: true),
+                    SizedBox(height: 6.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomText(
+                            text: Formatters.price(product.price),
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
-                      ),
-                      _AddButton(product: product),
-                    ],
-                  ),
-                ],
+                        _AddButton(product: product),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -80,14 +95,22 @@ class _AddButton extends StatelessWidget {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
         decoration: BoxDecoration(
-          color: inCart ? AppColors.success : AppColors.primary,
-          borderRadius: BorderRadius.circular(10),
+          color: inCart ? AppColors.success : AppColors.accent,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: (inCart ? AppColors.success : AppColors.accent)
+                  .withValues(alpha: 0.35),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           onTap: () => cart.addProduct(product),
           child: Padding(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.all(7),
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
               transitionBuilder: (child, animation) => RotationTransition(

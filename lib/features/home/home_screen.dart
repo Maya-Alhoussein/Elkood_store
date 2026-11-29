@@ -18,30 +18,33 @@ class HomeScreen extends GetView<HomeController> {
 
     return Obx(
       () => Scaffold(
-        body: IndexedStack(
-          index: controller.currentTab.value,
-          children: _tabs,
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: controller.currentTab.value,
-          onDestinationSelected: controller.changeTab,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.storefront_outlined),
-              selectedIcon: const Icon(Icons.storefront_rounded),
-              label: l10n.products,
-            ),
-            NavigationDestination(
-              icon: _CartIcon(count: cart.itemsCount, selected: false),
-              selectedIcon: _CartIcon(count: cart.itemsCount, selected: true),
-              label: l10n.cart,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline_rounded),
-              selectedIcon: const Icon(Icons.person_rounded),
-              label: l10n.profile,
-            ),
-          ],
+        body: IndexedStack(index: controller.currentTab.value, children: _tabs),
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            border: const Border(top: BorderSide(color: AppColors.border)),
+            boxShadow: AppColors.barShadow,
+          ),
+          child: NavigationBar(
+            selectedIndex: controller.currentTab.value,
+            onDestinationSelected: controller.changeTab,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.storefront_outlined),
+                selectedIcon: const Icon(Icons.storefront_rounded),
+                label: l10n.products,
+              ),
+              NavigationDestination(
+                icon: _CartIcon(count: cart.itemsCount, selected: false),
+                selectedIcon: _CartIcon(count: cart.itemsCount, selected: true),
+                label: l10n.cart,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.person_outline_rounded),
+                selectedIcon: const Icon(Icons.person_rounded),
+                label: l10n.profile,
+              ),
+            ],
+          ),
         ),
       ),
     );

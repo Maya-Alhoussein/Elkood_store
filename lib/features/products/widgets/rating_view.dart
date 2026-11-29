@@ -14,7 +14,7 @@ class RatingView extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.star_rounded, color: AppColors.accent, size: size),
+        Icon(Icons.star_rounded, color: AppColors.star, size: size),
         const SizedBox(width: 2),
         CustomText(
           text: rating.rate.toStringAsFixed(1),

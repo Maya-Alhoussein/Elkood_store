@@ -16,18 +16,24 @@ class ProductDetailsScreen extends StatelessWidget {
     final l10n = context.l10n;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
             expandedHeight: 360.h,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
+            surfaceTintColor: Colors.transparent,
             leading: Padding(
               padding: const EdgeInsets.all(8),
-              child: CircleAvatar(
-                backgroundColor: AppColors.background,
-                child: BackButton(color: AppColors.textPrimary),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.border),
+                  boxShadow: AppColors.cardShadow,
+                ),
+                child: const BackButton(color: AppColors.textPrimary),
               ),
             ),
             flexibleSpace: FlexibleSpaceBar(
@@ -43,12 +49,24 @@ class ProductDetailsScreen extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.all(20.w),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+                boxShadow: AppColors.barShadow,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Center(
+                    child: Container(
+                      width: 40.w,
+                      height: 4.h,
+                      margin: EdgeInsets.only(bottom: 16.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.border,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
                   Container(
                     padding:
                         EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
@@ -83,7 +101,9 @@ class ProductDetailsScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 18.h),
+                  const Divider(),
+                  SizedBox(height: 18.h),
                   CustomText(
                     text: l10n.description,
                     fontSize: 17.sp,
@@ -125,13 +145,8 @@ class _BottomBar extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
+        border: const Border(top: BorderSide(color: AppColors.border)),
+        boxShadow: AppColors.barShadow,
       ),
       child: SafeArea(
         top: false,

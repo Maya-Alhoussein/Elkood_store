@@ -102,13 +102,8 @@ class _CheckoutBar extends GetView<CartController> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
+        border: const Border(top: BorderSide(color: AppColors.border)),
+        boxShadow: AppColors.barShadow,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
