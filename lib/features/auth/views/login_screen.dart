@@ -42,12 +42,34 @@ class LoginScreen extends GetView<LoginController> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => controller.login(),
                     ),
+                    SizedBox(height: 6.h),
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton.icon(
+                      child: TextButton(
                         onPressed: controller.fillDemoAccount,
-                        icon: const Icon(Icons.bolt_rounded, size: 18),
-                        label: Text(l10n.useDemoAccount),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 4.w,
+                            vertical: 8.h,
+                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.bolt_rounded,
+                              size: 18.sp,
+                              color: AppColors.accent,
+                            ),
+                            Text(
+                              l10n.useDemoAccount,
+                              style: TextStyle(fontSize: 14.sp, height: 1.2),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(height: 12.h),
@@ -58,7 +80,7 @@ class LoginScreen extends GetView<LoginController> {
                         onPressed: controller.login,
                       ),
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 44.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

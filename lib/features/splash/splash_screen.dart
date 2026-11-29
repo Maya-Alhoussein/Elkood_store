@@ -1,4 +1,5 @@
 import 'package:elkood_store/common_imports.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/services/auth_service.dart';
 
@@ -19,50 +20,78 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
+  /// Logo circle size in logical pixels. Must match the native launch
+  /// screen (assets/splash/splash_logo.png: 496px circle at 4x = 124dp).
+  static const double _logoSize = 124;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(gradient: AppColors.brandGradient),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        body: Container(
+          // Fill the whole screen; the Stack alone would shrink to its
+          // children's size.
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(gradient: AppColors.brandGradient),
+          child: Stack(
+            alignment: Alignment.center,
             children: [
+              // Exactly centred, same size as the native splash logo, so the
+              // hand-off from the launch screen is seamless.
               Container(
-                padding: EdgeInsets.all(26.w),
+                width: _logoSize,
+                height: _logoSize,
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.shopping_bag_rounded,
-                  size: 72.w,
+                  size: 72,
                   color: Colors.white,
                 ),
               )
                   .animate()
-                  .scale(duration: 700.ms, curve: Curves.elasticOut)
+                  .scaleXY(
+                    begin: 1,
+                    end: 1.08,
+                    duration: 350.ms,
+                    curve: Curves.easeOut,
+                  )
+                  .then()
+                  .scaleXY(begin: 1.08, end: 1, curve: Curves.easeIn)
                   .then()
                   .shake(hz: 3, rotation: 0.05, duration: 500.ms),
-              SizedBox(height: 24.h),
-              CustomText(
-                text: context.l10n.appTitle,
-                fontSize: 30.sp,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-              )
-                  .animate(delay: 400.ms)
-                  .fadeIn(duration: 500.ms)
-                  .slideY(begin: 0.4, curve: Curves.easeOut),
-              SizedBox(height: 40.h),
-              const SizedBox(
-                width: 26,
-                height: 26,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: Colors.white,
+              Transform.translate(
+                offset: const Offset(0, _logoSize / 2 + 90),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CustomText(
+                      text: context.l10n.appTitle,
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    )
+                        .animate(delay: 400.ms)
+                        .fadeIn(duration: 500.ms)
+                        .slideY(begin: 0.4, curve: Curves.easeOut),
+                    SizedBox(height: 32.h),
+                    const SizedBox(
+                      width: 26,
+                      height: 26,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Colors.white,
+                      ),
+                    ).animate(delay: 900.ms).fadeIn(),
+                  ],
                 ),
-              ).animate(delay: 900.ms).fadeIn(),
+              ),
             ],
           ),
         ),

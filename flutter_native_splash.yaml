@@ -1,0 +1,16 @@
+# Native launch screen shown before Flutter starts.
+# Regenerate after editing: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#46606A"
+  background_image: assets/splash/splash_background.png
+  image: assets/splash/splash_logo.png
+
+  # Android 12+ only supports a solid colour + centred icon.
+  android_12:
+    color: "#46606A"
+    image: assets/splash/splash_logo.png
+
+  fullscreen: false
+  android_gravity: center
+  ios_content_mode: center
+  web: false
