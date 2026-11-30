@@ -133,7 +133,7 @@ class CartController extends GetxController {
       items.clear();
       AppSnackbar.success(appL10n.cartSaved);
     } on ApiException catch (e) {
-      AppSnackbar.error(e.message);
+      AppSnackbar.error(e.localizedMessage(appL10n));
     } finally {
       isSaving.value = false;
     }

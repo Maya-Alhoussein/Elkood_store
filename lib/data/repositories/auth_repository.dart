@@ -96,7 +96,7 @@ class AuthRepository {
     required String password,
   }) async {
     if (_isLocalAccount(username)) {
-      throw const ApiException('This username is already taken.');
+      throw const ApiException(ApiErrorType.usernameTaken);
     }
 
     final body = {
@@ -133,7 +133,7 @@ class AuthRepository {
     final record = _users.readJson(username);
     if (record == null) return null;
     if (record['passwordHash'] != _hash(password)) {
-      throw const ApiException('Username or password is incorrect.');
+      throw const ApiException(ApiErrorType.invalidCredentials);
     }
     return User.fromJson(record['user'] as Map<String, dynamic>);
   }

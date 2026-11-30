@@ -218,4 +218,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notProvided => 'Not provided';
+
+  @override
+  String get errorTimeout => 'The connection timed out. Please try again.';
+
+  @override
+  String get errorNoConnection =>
+      'No internet connection. Please check your network.';
+
+  @override
+  String get errorInvalidCredentials => 'Username or password is incorrect.';
+
+  @override
+  String get errorUsernameTaken => 'This username is already taken.';
+
+  @override
+  String errorServer(String code) {
+    return 'Server error ($code). Please try again later.';
+  }
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
 }

@@ -36,7 +36,7 @@ class LoginController extends GetxController {
       );
       Get.offAllNamed(AppRoutes.home);
     } on ApiException catch (e) {
-      AppSnackbar.error(e.message);
+      AppSnackbar.error(e.localizedMessage(appL10n));
     } finally {
       isLoading.value = false;
     }

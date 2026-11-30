@@ -22,7 +22,8 @@ class ProductsScreen extends GetView<ProductsController> {
             return const ProductsShimmer();
           case LoadStatus.error:
             return ErrorView(
-              message: controller.errorMessage.value,
+              message: controller.error.value?.localizedMessage(l10n) ??
+                  l10n.errorUnknown,
               onRetry: controller.fetchProducts,
             );
           case LoadStatus.success:

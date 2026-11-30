@@ -36,7 +36,13 @@
   "inCart": "In cart",
   "description": "Description",
   "reviews": "{count} reviews",
-  "@reviews": { "placeholders": { "count": { "type": "int" } } },
+  "@reviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cart": "Cart",
   "cartEmpty": "Your cart is empty",
   "cartEmptySubtitle": "Browse products and add what you like",
@@ -51,9 +57,21 @@
   "savedCarts": "Saved carts",
   "noSavedCarts": "No saved carts yet",
   "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
-  "@itemsCount": { "placeholders": { "count": { "type": "int" } } },
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cartNumber": "Cart #{id}",
-  "@cartNumber": { "placeholders": { "id": { "type": "int" } } },
+  "@cartNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
   "fromServer": "From server",
   "savedOnDevice": "Saved",
   "loadIntoCart": "Add all to cart",
@@ -68,5 +86,18 @@
   "logoutConfirm": "Are you sure you want to log out?",
   "cancel": "Cancel",
   "confirm": "Confirm",
-  "notProvided": "Not provided"
+  "notProvided": "Not provided",
+  "errorTimeout": "The connection timed out. Please try again.",
+  "errorNoConnection": "No internet connection. Please check your network.",
+  "errorInvalidCredentials": "Username or password is incorrect.",
+  "errorUsernameTaken": "This username is already taken.",
+  "errorServer": "Server error ({code}). Please try again later.",
+  "@errorServer": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUnknown": "Something went wrong. Please try again."
 }

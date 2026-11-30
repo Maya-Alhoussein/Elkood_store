@@ -11,7 +11,8 @@ class ProductsController extends GetxController {
   final ProductRepository _repository;
 
   final status = LoadStatus.loading.obs;
-  final errorMessage = ''.obs;
+  /// Last load error; translated in the view so it follows language changes.
+  final error = Rxn<ApiException>();
 
   final products = <Product>[].obs;
   final categories = <String>[].obs;
@@ -44,7 +45,7 @@ class ProductsController extends GetxController {
       _applyFilters();
       status.value = LoadStatus.success;
     } on ApiException catch (e) {
-      errorMessage.value = e.message;
+      error.value = e;
       if (products.isEmpty) status.value = LoadStatus.error;
     }
   }

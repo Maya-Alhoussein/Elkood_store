@@ -220,4 +220,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notProvided => 'غير متوفر';
+
+  @override
+  String get errorTimeout => 'انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorNoConnection =>
+      'لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة.';
+
+  @override
+  String get errorInvalidCredentials =>
+      'اسم المستخدم أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get errorUsernameTaken => 'اسم المستخدم هذا مستخدم بالفعل.';
+
+  @override
+  String errorServer(String code) {
+    return 'خطأ في الخادم ($code). يرجى المحاولة لاحقاً.';
+  }
+
+  @override
+  String get errorUnknown => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
 }

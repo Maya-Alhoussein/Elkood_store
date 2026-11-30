@@ -1,34 +1,45 @@
 import 'package:dio/dio.dart';
 
-/// A readable error produced from any network failure.
-class ApiException implements Exception {
-  const ApiException(this.message, {this.statusCode});
+/// The kinds of failure the app can show to the user.
+enum ApiErrorType {
+  timeout,
+  noConnection,
+  invalidCredentials,
+  usernameTaken,
+  server,
+  unknown,
+}
 
-  final String message;
+/// A network or auth failure, independent of the UI language.
+class ApiException implements Exception {
+  const ApiException(this.type, {this.statusCode});
+
+  final ApiErrorType type;
   final int? statusCode;
 
   factory ApiException.fromDio(DioException e) {
     final status = e.response?.statusCode;
-    final data = e.response?.data;
 
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return const ApiException('The connection timed out. Please try again.');
+        return const ApiException(ApiErrorType.timeout);
       case DioExceptionType.connectionError:
-        return const ApiException('No internet connection.');
+        return const ApiException(ApiErrorType.noConnection);
       case DioExceptionType.badResponse:
-        final serverMessage = data is String && data.isNotEmpty ? data : null;
-        return ApiException(
-          serverMessage ?? 'Server error ($status).',
-          statusCode: status,
-        );
+        if (status == 401) {
+          return ApiException(
+            ApiErrorType.invalidCredentials,
+            statusCode: status,
+          );
+        }
+        return ApiException(ApiErrorType.server, statusCode: status);
       default:
-        return const ApiException('Something went wrong. Please try again.');
+        return const ApiException(ApiErrorType.unknown);
     }
   }
 
   @override
-  String toString() => message;
+  String toString() => 'ApiException(${type.name}, status: $statusCode)';
 }
