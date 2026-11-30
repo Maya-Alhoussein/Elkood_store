@@ -55,72 +55,75 @@ class ProductDetailsScreen extends StatelessWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40.w,
-                      height: 4.h,
-                      margin: EdgeInsets.only(bottom: 16.h),
-                      decoration: BoxDecoration(
-                        color: AppColors.border,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: CustomText(
-                      text: product.category.capitalizeFirst!,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.accent,
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
-                  CustomText(
-                    text: product.title,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w800,
-                    height: 1.3,
-                  ),
-                  SizedBox(height: 10.h),
-                  Row(
-                    children: [
-                      RatingView(rating: product.rating),
-                      const Spacer(),
-                      CustomText(
-                        text: Formatters.price(product.price),
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.accent,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 18.h),
-                  const Divider(),
-                  SizedBox(height: 18.h),
-                  CustomText(
-                    text: l10n.description,
-                    fontSize: 17.sp,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  SizedBox(height: 8.h),
-                  CustomText(
-                    text: product.description,
-                    fontSize: 14.sp,
-                    color: AppColors.textSecondary,
-                    height: 1.6,
-                  ),
-                  SizedBox(height: 120.h),
-                ]
-                    .animate(interval: 60.ms)
-                    .fadeIn(duration: 350.ms)
-                    .slideY(begin: 0.2, curve: Curves.easeOut),
+                children:
+                    [
+                          Center(
+                            child: Container(
+                              width: 40.w,
+                              height: 4.h,
+                              margin: EdgeInsets.only(bottom: 16.h),
+                              decoration: BoxDecoration(
+                                color: AppColors.border,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 6.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.accent.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: CustomText(
+                              text: product.category.capitalizeFirst!,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.accent,
+                            ),
+                          ),
+                          SizedBox(height: 12.h),
+                          CustomText(
+                            text: product.title,
+                            fontSize: 20.sp,
+                            fontWeight: FontWeight.w800,
+                            height: 1.3,
+                          ),
+                          SizedBox(height: 10.h),
+                          Row(
+                            children: [
+                              RatingView(rating: product.rating),
+                              const Spacer(),
+                              CustomText(
+                                text: Formatters.price(product.price),
+                                fontSize: 24.sp,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.accent,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 18.h),
+                          const Divider(),
+                          SizedBox(height: 18.h),
+                          CustomText(
+                            text: l10n.description,
+                            fontSize: 17.sp,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          SizedBox(height: 8.h),
+                          CustomText(
+                            text: product.description,
+                            fontSize: 14.sp,
+                            color: AppColors.textSecondary,
+                            height: 1.6,
+                          ),
+                          SizedBox(height: 120.h),
+                        ]
+                        .animate(interval: 60.ms)
+                        .fadeIn(duration: 350.ms)
+                        .slideY(begin: 0.2, curve: Curves.easeOut),
               ),
             ),
           ),
@@ -168,8 +171,10 @@ class _BottomBar extends StatelessWidget {
                 : Row(
                     key: const ValueKey('inCart'),
                     children: [
-                      const Icon(Icons.check_circle_rounded,
-                          color: AppColors.success),
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.success,
+                      ),
                       SizedBox(width: 8.w),
                       Expanded(
                         child: CustomText(

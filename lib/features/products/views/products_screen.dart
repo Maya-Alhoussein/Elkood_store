@@ -6,6 +6,7 @@ import '../../../shared/widgets/search_field.dart';
 import '../controllers/products_controller.dart';
 import '../widgets/category_chips.dart';
 import '../widgets/products_grid.dart';
+import '../widgets/products_header.dart';
 import '../widgets/products_shimmer.dart';
 
 class ProductsScreen extends GetView<ProductsController> {
@@ -22,7 +23,8 @@ class ProductsScreen extends GetView<ProductsController> {
             return const ProductsShimmer();
           case LoadStatus.error:
             return ErrorView(
-              message: controller.error.value?.localizedMessage(l10n) ??
+              message:
+                  controller.error.value?.localizedMessage(l10n) ??
                   l10n.errorUnknown,
               onRetry: controller.fetchProducts,
             );
@@ -39,17 +41,8 @@ class ProductsScreen extends GetView<ProductsController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomText(
-                            text: l10n.discover,
-                            fontSize: 28.sp,
-                            fontWeight: FontWeight.w800,
-                          ),
-                          CustomText(
-                            text: l10n.discoverSubtitle,
-                            fontSize: 14.sp,
-                            color: AppColors.textSecondary,
-                          ),
-                          SizedBox(height: 16.h),
+                          const ProductsHeader(),
+                          SizedBox(height: 18.h),
                           SearchField(
                             hintText: l10n.searchHint,
                             onChanged: controller.search,
@@ -60,6 +53,21 @@ class ProductsScreen extends GetView<ProductsController> {
                     ),
                   ),
                   const SliverToBoxAdapter(child: CategoryChips()),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Obx(
+                        () => CustomText(
+                          text: l10n.productsCount(
+                            controller.filteredProducts.length,
+                          ),
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
                   const ProductsGrid(),
                 ],
               ),

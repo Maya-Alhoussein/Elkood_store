@@ -71,5 +71,7 @@
   "errorInvalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة.",
   "errorUsernameTaken": "اسم المستخدم هذا مستخدم بالفعل.",
   "errorServer": "خطأ في الخادم ({code}). يرجى المحاولة لاحقاً.",
-  "errorUnknown": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  "errorUnknown": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "hello": "مرحباً، {name} 👋",
+  "productsCount": "{count, plural, =0{لا توجد منتجات} =1{منتج واحد} =2{منتجان} few{{count} منتجات} many{{count} منتجاً} other{{count} منتج}}"
 }

@@ -99,8 +99,9 @@ class _AddButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: (inCart ? AppColors.success : AppColors.accent)
-                  .withValues(alpha: 0.35),
+              color: (inCart ? AppColors.success : AppColors.accent).withValues(
+                alpha: 0.35,
+              ),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),

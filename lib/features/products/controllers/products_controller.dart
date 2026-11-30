@@ -26,8 +26,11 @@ class ProductsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    debounce(_query, (_) => _applyFilters(),
-        time: const Duration(milliseconds: 300));
+    debounce(
+      _query,
+      (_) => _applyFilters(),
+      time: const Duration(milliseconds: 300),
+    );
     ever(selectedCategory, (_) => _applyFilters());
     fetchProducts();
   }
@@ -60,7 +63,8 @@ class ProductsController extends GetxController {
     filteredProducts.assignAll(
       products.where((p) {
         final matchesCategory = category.isEmpty || p.category == category;
-        final matchesQuery = query.isEmpty ||
+        final matchesQuery =
+            query.isEmpty ||
             p.title.toLowerCase().contains(query) ||
             p.category.toLowerCase().contains(query);
         return matchesCategory && matchesQuery;

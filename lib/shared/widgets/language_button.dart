@@ -11,11 +11,35 @@ class LanguageButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final service = Get.find<LanguageService>();
-    return TextButton.icon(
-      style: TextButton.styleFrom(foregroundColor: color),
-      onPressed: service.toggle,
-      icon: const Icon(Icons.translate_rounded, size: 18),
-      label: Obx(() => Text(service.isArabic ? 'English' : 'العربية')),
+    final foreground = color ?? AppColors.textPrimary;
+
+    return Material(
+      color: foreground.withValues(alpha: 0.15),
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: service.toggle,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.translate_rounded, size: 16, color: foreground),
+              SizedBox(width: 6.w),
+              Obx(
+                () => Text(
+                  service.isArabic ? 'English' : 'العربية',
+                  style: TextStyle(
+                    color: foreground,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

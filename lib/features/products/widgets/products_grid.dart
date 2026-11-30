@@ -17,8 +17,11 @@ class ProductsGrid extends GetView<ProductsController> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.search_off_rounded,
-                  size: 64.w, color: AppColors.textSecondary),
+              Icon(
+                Icons.search_off_rounded,
+                size: 64.w,
+                color: AppColors.textSecondary,
+              ),
               SizedBox(height: 12.h),
               CustomText(
                 text: context.l10n.noSearchResults,
@@ -39,10 +42,11 @@ class ProductsGrid extends GetView<ProductsController> {
             crossAxisSpacing: 14.w,
             childAspectRatio: 0.58,
           ),
-          itemBuilder: (_, index) => ProductCard(product: products[index])
-              .animate(key: ValueKey(products[index].id))
-              .fadeIn(duration: 350.ms, delay: (40 * (index % 8)).ms)
-              .slideY(begin: 0.15, curve: Curves.easeOut),
+          itemBuilder: (_, index) =>
+              ProductCard(product: products[index])
+                  .animate(key: ValueKey(products[index].id))
+                  .fadeIn(duration: 350.ms, delay: (40 * (index % 8)).ms)
+                  .slideY(begin: 0.15, curve: Curves.easeOut),
         ),
       );
     });
