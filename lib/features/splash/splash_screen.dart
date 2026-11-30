@@ -20,8 +20,6 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
-  /// Logo circle size in logical pixels. Must match the native launch
-  /// screen (assets/splash/splash_logo.png: 496px circle at 4x = 124dp).
   static const double _logoSize = 124;
 
   @override
@@ -32,16 +30,12 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
       child: Scaffold(
         body: Container(
-          // Fill the whole screen; the Stack alone would shrink to its
-          // children's size.
           width: double.infinity,
           height: double.infinity,
           decoration: const BoxDecoration(gradient: AppColors.brandGradient),
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // Exactly centred, same size as the native splash logo, so the
-              // hand-off from the launch screen is seamless.
               Container(
                 width: _logoSize,
                 height: _logoSize,

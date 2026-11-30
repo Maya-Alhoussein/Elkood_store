@@ -12,7 +12,6 @@ abstract class AppTheme {
       surface: AppColors.surface,
       error: AppColors.error,
     ).copyWith(
-      // Keep Material 3 containers white instead of tinted.
       surfaceContainerLowest: Colors.white,
       surfaceContainerLow: Colors.white,
       surfaceContainer: Colors.white,
@@ -22,7 +21,6 @@ abstract class AppTheme {
       outlineVariant: AppColors.border,
     );
 
-    // Filled style: the floating label stays inside the grey box.
     final inputBorder = UnderlineInputBorder(
       borderRadius: BorderRadius.circular(14),
       borderSide: BorderSide.none,

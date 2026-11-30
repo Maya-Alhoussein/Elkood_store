@@ -11,7 +11,6 @@ class ProductsController extends GetxController {
   final ProductRepository _repository;
 
   final status = LoadStatus.loading.obs;
-  /// Last load error; translated in the view so it follows language changes.
   final error = Rxn<ApiException>();
 
   final products = <Product>[].obs;

@@ -16,7 +16,7 @@ A simple e-commerce app built with **Flutter** and **GetX**, powered by the [Fak
 | Purpose | Package |
 |---|---|
 | State management, routing, DI | [get](https://pub.dev/packages/get) |
-| Networking | [dio](https://pub.dev/packages/dio) |
+| Networking | [http](https://pub.dev/packages/http) |
 | Local storage | [hive_ce](https://pub.dev/packages/hive_ce) |
 | Models / JSON | [freezed](https://pub.dev/packages/freezed), [json_serializable](https://pub.dev/packages/json_serializable) |
 | Responsive UI | [flutter_screenutil](https://pub.dev/packages/flutter_screenutil) |
@@ -95,7 +95,7 @@ lib/
 │   └── theme/                # Colors and theme
 ├── core/
 │   ├── localization/         # Language service and l10n helpers
-│   ├── network/              # Dio client, endpoints, API exceptions
+│   ├── network/              # HTTP client, endpoints, API exceptions
 │   ├── services/             # AuthService (logged-in user state)
 │   ├── storage/              # Hive initialization and local storage helpers
 │   └── utils/                # Validators, formatters, snackbars, load status
